@@ -59,6 +59,9 @@ $json = $status | ConvertTo-Json -Depth 3
 # Write atomically: temp file in the same folder, then replace.
 $folder = Split-Path -Parent $Path
 if (-not $folder) { $folder = '.' }
+if (-not (Test-Path $folder)) {
+    New-Item -ItemType Directory -Path $folder -Force | Out-Null
+}
 $tmp = Join-Path $folder ('.agent-status.' + [guid]::NewGuid().ToString('N') + '.tmp')
 $json | Out-File -FilePath $tmp -Encoding UTF8
 Move-Item -Path $tmp -Destination $Path -Force

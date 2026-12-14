@@ -96,9 +96,12 @@ if ($codexVer) {
         $result.codex.meets_minimum = $true
         Add-Line ("Minimum version (>= $MinimumCodexVersion): PASS")
         $summary.Add('Codex CLI: READY')
-    } else {
+    } elseif ($codexVer -match '\d+\.\d+\.\d+') {
         Add-Line ("Minimum version (>= $MinimumCodexVersion): TOO OLD - update Codex CLI")
         $summary.Add('Codex CLI: installed but TOO OLD')
+    } else {
+        Add-Line ("Minimum version (>= $MinimumCodexVersion): COULD NOT READ VERSION - run 'codex --version' manually")
+        $summary.Add('Codex CLI: installed, version unreadable')
     }
 } else {
     Add-Line 'codex: NOT FOUND in PATH'

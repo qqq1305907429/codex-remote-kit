@@ -47,11 +47,15 @@ $updated = $null
 try { $updated = [datetime]::Parse($status.updated_at).ToUniversalTime() } catch {}
 if ($updated) {
     $age = (Get-Date).ToUniversalTime() - $updated
-    $ageText = '{0:0} min ago' -f $age.TotalMinutes
-    if ($age.TotalMinutes -lt 1) { $ageText = 'just now' }
-    Write-Host ("Updated: " + $status.updated_at + " (" + $ageText + ")")
-    if ($status.state -eq 'working' -and $age.TotalMinutes -gt $StaleAfterMinutes) {
-        Write-Host ("WARNING: status says 'working' but is older than " + $StaleAfterMinutes + " minutes - the agent may have stopped without updating it.")
+    if ($age.TotalMinutes -lt 0) {
+        Write-Host ("Updated: " + $status.updated_at + " (timestamp is in the future - check the writer's clock)")
+    } else {
+        $ageText = '{0:0} min ago' -f $age.TotalMinutes
+        if ($age.TotalMinutes -lt 1) { $ageText = 'just now' }
+        Write-Host ("Updated: " + $status.updated_at + " (" + $ageText + ")")
+        if ($status.state -eq 'working' -and $age.TotalMinutes -gt $StaleAfterMinutes) {
+            Write-Host ("WARNING: status says 'working' but is older than " + $StaleAfterMinutes + " minutes - the agent may have stopped without updating it.")
+        }
     }
 } else {
     Write-Host ("Updated: " + $status.updated_at + " (could not parse timestamp)")
