@@ -88,3 +88,6 @@ if (Test-Path $tmpRoot) { Remove-Item -Path $tmpRoot -Recurse -Force -ErrorActio
 
 if ($failed) { exit 1 }
 Write-Host 'All checks passed.'
+# Explicit success exit: the diagnostic run above may leave $LASTEXITCODE
+# non-zero (a probed tool exiting non-zero), and CI shells propagate it.
+exit 0
