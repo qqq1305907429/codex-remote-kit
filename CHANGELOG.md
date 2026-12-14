@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-14
 
 ### Added
 
@@ -21,6 +21,9 @@ versions follow [Semantic Versioning](https://semver.org/).
   explicitly instead of showing a negative age.
 - `Test-CodexRemote.ps1` no longer reports "TOO OLD" when the Codex
   version output cannot be parsed; it says the version is unreadable.
+- `Test-CodexRemote.ps1` and `tests/Test-Scripts.ps1` now exit 0
+  explicitly on success, so a probed tool's non-zero exit code can no
+  longer fail CI after all checks passed.
 
 ## [0.1.0] - 2026-12-14
 
