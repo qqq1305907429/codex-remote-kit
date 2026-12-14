@@ -1,0 +1,14 @@
+# Local diagnostics and status files
+codex-windows-check.txt
+agent-status.json
+*.log
+
+# PowerShell / editor noise
+*.ps1xml.bak
+.vscode/
+.idea/
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
