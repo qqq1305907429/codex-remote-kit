@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Functional tests in CI: the agent-status write/read round-trip and a
+  full diagnostic run now execute on the Windows runner, not just
+  parse checks. CI also uploads the runner's sample diagnostic report
+  as a build artifact.
+
+### Fixed
+
+- `Write-AgentStatus.ps1` now creates the destination folder when it
+  does not exist, instead of failing.
+- `Read-AgentStatus.ps1` reports future timestamps (writer clock skew)
+  explicitly instead of showing a negative age.
+- `Test-CodexRemote.ps1` no longer reports "TOO OLD" when the Codex
+  version output cannot be parsed; it says the version is unreadable.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
