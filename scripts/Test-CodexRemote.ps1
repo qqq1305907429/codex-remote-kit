@@ -245,3 +245,7 @@ if ($JsonPath) {
 if (-not $NoPause) {
     try { Read-Host 'Press Enter to close' } catch {}
 }
+
+# A diagnostic that produced its report has succeeded, even if a probed
+# tool (codex, tailscale, ...) exited non-zero along the way.
+exit 0
